@@ -761,7 +761,7 @@ h1, h2, h3, h4 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
-  gap: var(--space-md);
+  gap: var(--space-xl);   /* カードとカードの間（上下・左右）：もともとの16px×2＝32px */
 }
 
 /* メニュー1品ぶんのカード（写真＋名前＋説明＋値段） */
@@ -826,6 +826,7 @@ h1, h2, h3, h4 {
   color: var(--color-text-sub);   /* 上の説明文と同じ色 */
   letter-spacing: 0.5px;
   font-variant-numeric: tabular-nums;
+  margin-top: var(--space-xs);   /* 説明文との間：もともとの8px＋4px＝12px */
 }
 
 .menu__note {
@@ -931,6 +932,11 @@ h1, h2, h3, h4 {
 /* 文の一部だけ、数字と英語を neue-haas-grotesk-display にしたいときに使う（例：3Dアートラテの「3D」） */
 .font-en {
   font-family: var(--font-en);
+}
+
+/* 文の一部だけ、上品な英字フォント「Cinzel（シンゼル）」にしたいときに使う（例：パンケーキの「3cm」「2」） */
+.font-cinzel {
+  font-family: "Cinzel", serif;
 }
 
 /* スマホのときだけ改行する印（<br class="br-sp">）。タブレット以上では改行しない */
