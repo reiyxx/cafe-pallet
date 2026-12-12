@@ -535,18 +535,13 @@ h1, h2, h3, h4 {
   background: var(--color-primary);
 }
 
-/* ときめきはラテの上に */
+/* ときめきはラテの上に（どの画面でも見出しのすぐ下） */
 .hero__lead {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: var(--space-lg);
+  margin-top: var(--space-sm);
   text-align: center;
-}
-
-/* パソコン用（見出しの下）はスマホ・タブレットでは隠す */
-.hero__lead--pc {
-  display: none;
 }
 
 .hero__lead-title {   /* p なので、スマホではh3（19px）より小さく */
@@ -562,6 +557,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   align-items: center;
   gap: var(--space-md);
+  margin-top: var(--space-xl);   /* スライダーとの間：もともとの32px＋32px＝64px */
   padding: var(--space-lg);
   border: 1px solid var(--color-line);   /* 店内の帯（グレージュ）と別物に見えるよう、白＋線に */
   border-radius: var(--radius-lg);
@@ -1104,16 +1100,6 @@ h1, h2, h3, h4 {
     max-width: var(--pc-column);
     margin-left: auto;
     margin-right: auto;
-  }
-
-  /* キャッチコピーは、パソコンでは見出しの下に出す */
-  .hero__lead--pc {
-    display: flex;
-    margin-top: var(--space-sm);
-  }
-
-  .hero__lead--sp {
-    display: none;
   }
 
   /* 見出しのかたまりとスライダーの間を広げる */
