@@ -1,0 +1,1159 @@
+/* =========================================================
+   pallet | 3Dラテアートカフェ
+   見た目の設定はすべてこのファイルにまとめています。
+
+   【このファイルの並び順】
+     1. 色・サイズのルール（:root）… ここを変えるとページ全体が変わる
+     2. 基本のリセット・文字の種類
+     3. ヘッダー・メニュー
+     4. ページの各部分（① ラテアート → ② 店内 → ③ メニュー → ④ 店舗情報 → フッター）
+     5. スマホだけの設定（幅767px以下）
+     6. タブレット以上の設定（幅768px以上）
+     7. パソコンの設定（幅1024px以上）
+
+   【読み方のコツ】
+     ・まずスマホ用の見た目を書き、画面が広くなったら @media (…) の中で上書きしています。
+     ・「.〇〇」は HTML の class="〇〇" の部分の見た目です。
+     ・var(--〇〇) は、1. で決めた色やサイズを使うという意味です。
+   ========================================================= */
+
+/* ---------- 色・サイズのルール（ここを変えると全体が変わります） ---------- */
+:root {
+  /* 色 */
+  --color-bg: #F8F5F0;            /* ページの背景（アイボリー） */
+  --color-text: #201B16;          /* 文字（こげ茶） */
+  --color-text-sub: #6B625A;      /* 説明文などの少し薄い文字（見出しとの差をつけるため少し薄め） */
+  --color-primary: #8F4057;       /* ボタンの色（ボルドーピンク） */
+  --color-primary-dark: #6A2C3F;  /* Instagramボタンの下のふち（ボタンより濃い色） */
+  --color-white: #FFFFFF;
+  --color-card: #FFFBFF;          /* カードの背景 */
+  --color-beige: #E8DDD5;         /* 店内・店舗情報の背景（グレージュ） */
+  --color-beige-light: #FAEFE6;   /* 背景の丸い飾り */
+  --color-line: #CFC5BD;          /* 線 */
+  --color-line-soft: rgba(207, 197, 189, 0.5);
+
+  /* 角の丸み */
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+
+  /* 余白 */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: 48px;
+  --page-margin: 20px;
+
+  /* 幅 */
+  --content-width: 1024px;
+  --pc-column: 600px;             /* パソコンで本文を並べる中央の列の幅 */
+
+  /* 文字 */
+  --font: "Cormorant", sans-serif;
+  /* 数字と英語を neue-haas-grotesk-display（Adobe Fonts）にしたい場所で使う字体。
+     読み込まれていないときは、よく似た Helvetica Neue で表示。
+     日本語はこれらの字体に入っていないので、今までどおりの字体で表示されます */
+  --font-en: neue-haas-grotesk-display, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* 普通の日本語の字体（ハンバーガーメニュー・値段で使用） */
+  --font-ja: "Hiragino Sans", "Noto Sans JP", sans-serif;
+
+  /* 動き */
+  --ease: 200ms ease-out;
+}
+
+/* ---------- 基本のリセット ----------
+   ブラウザが最初からつけている余白や飾りを消して、どのブラウザでも同じ見た目にする */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* キーボード操作のときの枠 */
+.icon-btn:focus-visible,
+.slider-btn:focus-visible,
+.slider-dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.btn-insta:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
+}
+
+/* ---------- 文字の種類 ---------- */
+.eyebrow {            /* 英字の小見出し（3D LATTE ART CAFE PALLET など） */
+  font-family: "Cinzel", serif;  /* 細めで上品な英字フォント。数字の「3」も沈まない */
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-sub);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.section-title {      /* 各セクションの見出し（h2）。スマホではh1（30px）より小さく */
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  text-wrap: balance;
+}
+
+/* ---------- アイコン（Material Symbols） ----------
+   HTML に <span class="material-symbols-outlined">menu</span> のように書くと、
+   文字の代わりにアイコン（この例では ≡）が表示されます */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ---------- ページ全体 ---------- */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: clip;   /* はみ出しは隠しつつ、ヘッダーの固定（sticky）はきかせる */
+}
+
+.main {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.container {         /* 中身が広がりすぎないように、最大の幅を決める */
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* ---------- 背景の丸い飾り（パソコンだけ） ---------- */
+.bg-orbs {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: var(--radius-full);
+}
+
+/* 本文（中央600px）にかからないよう、大きさと位置は画面幅（vw）で決めています */
+.bg-orb--1 { top: 12%;    left: 3vw;  width: 13vw; height: 13vw; background: rgba(232, 221, 213, 0.6); }  /* 左上 */
+.bg-orb--2 { top: 18%;    right: 4vw; width: 15vw; height: 15vw; background: rgba(250, 239, 230, 0.9); }  /* 右上 */
+.bg-orb--3 { bottom: 10%; left: 5vw;  width: 11vw; height: 11vw; background: rgba(232, 221, 213, 0.5); }  /* 左下 */
+.bg-orb--4 { bottom: 14%; right: 3vw; width: 12vw; height: 12vw; background: rgba(232, 221, 213, 0.5); }  /* 右下 */
+.bg-orb--5 { top: 52%;    right: 9vw; width: 7vw;  height: 7vw;  background: rgba(143, 64, 87, 0.08); }   /* 右まんなか（ほんのりピンク） */
+
+/* ゆっくり浮かぶ動き */
+@keyframes soft-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(12px, -24px); }
+}
+
+.bg-orb--slow   { animation: soft-float 16s ease-in-out infinite; }
+.bg-orb--slower { animation: soft-float 22s ease-in-out infinite reverse; }
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(248, 245, 240, 0.95);
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-width);
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* 「pallet」の前の丸いロゴ */
+.site-logo__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* パソコン用のメニュー（左の余白に固定。スマホ・タブレットでは隠す） */
+.side-nav {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: calc((100vw - var(--pc-column)) / 4);
+  z-index: 30;
+  transform: translate(-50%, -50%);
+}
+
+.side-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;                       /* 項目どうしの間（ここを変えると縦の長さが変わる） */
+  padding: var(--space-md) 0 var(--space-md) var(--space-md);
+  border-left: 1px solid var(--color-line);
+}
+
+.side-nav__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-sub);
+  transition: color var(--ease);
+}
+
+.side-nav__link:hover,
+.side-nav__link.is-current {
+  color: var(--color-primary);
+}
+
+/* 今見ているセクションは、左の線を太いピンクにする */
+.side-nav__link.is-current::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--space-md) * -1 - 2px);
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-primary);
+}
+
+.side-nav__en {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.side-nav__ja {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+/* スマホ用のメニューボタン（≡） */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-card);
+  border: 1px solid rgba(207, 197, 189, 0.7);
+  transition: background-color var(--ease), transform 100ms ease-out;
+}
+
+.icon-btn:hover {
+  background: var(--color-beige);
+}
+
+/* スマホ用のメニュー（開いたとき） */
+.drawer {
+  display: none;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line-soft);
+  padding: var(--space-lg) var(--page-margin);
+}
+
+.drawer.is-open {
+  display: block;
+}
+
+.drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.drawer__link {
+  display: block;
+  padding: var(--space-xs) 0;
+  font-family: var(--font-ja);  /* 「3D」なども普通の字体で表示 */
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+/* ---------- ① ファーストビュー＆ラテアートコレクション ---------- */
+.collection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--page-margin) var(--space-section);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.hero__title {        /* ねぇ見て、このかわいさ */
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;     /* ページの主役なので、セクション見出し（600）より弱くしない */
+  letter-spacing: 0.25px;
+  text-wrap: balance;
+}
+
+.hero__slider {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  margin: 0 auto;
+}
+
+/* スライダー本体 */
+.slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-beige);
+  border: 1px solid var(--color-line-soft);
+}
+
+/* 7枚の写真は同じ場所に重ねて置き、表示中の1枚（data-active="true"）だけを見せる。
+   切りかわるときは、ふわっとぼかしながら入れかわる */
+.latte-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.latte-slide[data-active="true"] {    /* 表示中の写真 */
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.latte-slide[data-active="false"] {   /* 隠れている写真 */
+  opacity: 0;
+  transform: scale(1.04);
+  filter: blur(6px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.latte-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 写真の左上の番号（例：#01 Bear）
+   背景はなしで文字だけ。明るい写真の上でも読めるよう、文字に影をつけています */
+.slide-caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  color: var(--color-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 14px rgba(0, 0, 0, 0.5);
+}
+
+.slide-caption__num {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  font-variant-numeric: lining-nums; /* 数字が小さく沈まないように、ふつうの高さの数字にする */
+}
+
+/* 「Bear」などの名前の部分は、番号より少し大きく */
+.slide-caption__name {
+  margin-left: 4px;
+  font-size: 1.3em; /* 番号の1.3倍 */
+}
+
+/* 写真の下の方の説明文（スライドが変わっても同じ場所に出ています）
+   うすい半透明の帯と、文字のやわらかい影で読みやすくしています */
+.slider-lead {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0; /* 写真の横いっぱいの帯にして、いちばん下に置く */
+  z-index: 15;
+  padding: 12px 16px;
+  background: rgba(32, 27, 22, 0.3); /* うすい茶色の半透明（数字を大きくすると濃くなります） */
+  color: var(--color-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* 左右の矢印ボタン */
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 251, 255, 0.9);
+  border: 1px solid var(--color-line);
+  transform: translateY(-50%);
+  transition: transform var(--ease);
+}
+
+.slider-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.slider-btn--prev { left: 12px; }
+.slider-btn--next { right: 12px; }
+
+/* 下の点々 */
+.slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.slider-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+  transition: transform 100ms ease-out;
+}
+
+.slider-dot.is-active {   /* 今表示している写真の点だけピンクに */
+  background: var(--color-primary);
+}
+
+/* ときめきはラテの上に */
+.hero__lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--space-lg);
+  text-align: center;
+}
+
+/* パソコン用（見出しの下）はスマホ・タブレットでは隠す */
+.hero__lead--pc {
+  display: none;
+}
+
+.hero__lead-title {   /* p なので、スマホではh3（19px）より小さく */
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Instagramの案内 */
+.insta-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);   /* 店内の帯（グレージュ）と別物に見えるよう、白＋線に */
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  text-align: center;
+  font-family: var(--font-en); /* 数字と英語を neue-haas-grotesk-display に */
+}
+
+.insta-box__text {
+  max-width: 65ch;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-wrap: pretty;
+}
+
+/* ボタンの下のハッシュタグ */
+.insta-box__tag {
+  margin-top: calc(var(--space-sm) * -1);   /* ボタンのすぐ下に寄せる */
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-text-sub);   /* ほかの説明文と同じ色 */
+}
+
+/* Instagramを見るボタン */
+.btn-insta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 60px;
+  padding: 0 var(--space-xl);
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 0 var(--color-primary-dark);   /* 下に濃い色のふちをつけて、少し浮いて見せる */
+  transition: opacity var(--ease), transform 100ms ease-out, box-shadow 100ms ease-out;
+}
+
+.btn-insta:hover {
+  opacity: 0.9;
+}
+
+/* ---------- 押したときに沈み込む動き（クリックのエフェクト） ----------
+   押している間だけ、ボタンが少し下がったり小さくなったりします */
+
+/* Instagramを見る：下のふちの分（4px）だけ下に沈む */
+.btn-insta:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--color-primary-dark);
+}
+
+/* ラテアートの左右の矢印：少し小さくなって、色が少し濃くなる */
+.slider-btn:active {
+  transform: translateY(-50%) scale(0.9);
+  background: var(--color-beige);
+}
+
+/* 右上の ≡（メニュー）ボタン */
+.icon-btn:active {
+  transform: scale(0.9);
+  background: var(--color-beige);
+}
+
+/* スライダーの下の点々 */
+.slider-dot:active {
+  transform: scale(0.75);
+}
+
+/* ---------- ② 店内のご案内 ---------- */
+.interior {
+  background: var(--color-beige);
+  padding: var(--space-section) var(--page-margin);
+}
+
+.interior__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.interior__body {
+  position: relative;
+  width: 100%;
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+.interior__photo {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line-soft);
+}
+
+.interior__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* 公開中のサイト（Pallet_LP）と同じ、ゆっくりズームする動き（Ken Burns エフェクト）
+     ・16秒かけて1.12倍まで拡大しながら少し動き、また戻る（くり返し）
+     ・16s を大きくするとゆっくり、小さくすると速くなる
+     ・はみ出した部分は枠（.interior__photo）の外に隠れる
+     ・「視差効果を減らす」設定の人には動かさない（ページ下の prefers-reduced-motion で止める） */
+  transform-origin: 60% 40%;
+  animation: ken-burns 16s ease-in-out infinite alternate;
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1)    translate(0, 0); }
+  to   { transform: scale(1.12) translate(-2%, -1%); }
+}
+
+/* 文字は白い箱を使わず、写真の下の方に直接のせています。
+   読みやすくするため、写真の下だけ少し暗くするグラデーションを重ねています。 */
+.interior__card {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(to top, rgba(40, 30, 20, 0.6) 0%, rgba(40, 30, 20, 0.35) 60%, rgba(40, 30, 20, 0) 100%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+}
+
+/* スマホでは写真が小さいので、文字も少し小さめ（タブレット以上で大きくします） */
+.interior__card-title {   /* h3：まわりのp（18px）より大きく */
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.interior__card-text {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.95);
+  text-wrap: pretty;
+}
+
+/* ---------- ③ メニュー ---------- */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-section) var(--page-margin);
+  padding-top: calc(var(--space-section) * 1.5); /* 「Menu」の上は広め：48px＋半分の24px＝72px */
+  background: var(--color-bg);            /* ホームページの背景と同じ色 */
+  border: 1px solid var(--color-line);    /* 背景と同じ色なので、線で四角の形を見せる */
+}
+
+/* 店内・メニュー・店舗情報の3つの四角がくっつかないよう、間を48pxあける */
+.menu,
+.access {
+  margin-top: var(--space-section);
+}
+
+.menu__cat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 「Menu」の見出しの下だけ、すき間を32px→約21px（2/3）にせまくする */
+.menu > .section-head {
+  margin-bottom: -11px;
+}
+
+/* Drink と Sweets の間は広めにあけて、別のグループだとわかるように */
+.menu__cat + .menu__cat {
+  margin-top: var(--space-lg);   /* 親のすき間32px＋24px＝56px */
+}
+
+.menu__cat-title {    /* Drink / Sweets */
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-line);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+}
+
+.menu__list {         /* カードの並べ方：スマホは1列（タブレット以上は2列） */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-md);
+}
+
+/* メニュー1品ぶんのカード（写真＋名前＋説明＋値段） */
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  border: 1px solid rgba(207, 197, 189, 0.6);
+}
+
+.menu-card__photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-beige);
+}
+
+.menu-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.menu-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm); /* 商品名（カフェラテなど）と説明文の間：8px */
+}
+
+.menu-card__name {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.menu-card__desc {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--color-text-sub);
+  text-wrap: pretty;
+}
+
+.menu-card__price {   /* 値段：お客さんがよく見るので大きさで目立たせる */
+  font-family: var(--font-ja);  /* 数字がはっきり読める字体 */
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-text-sub);   /* 上の説明文と同じ色 */
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__note {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+/* ---------- ④ 店舗情報 ---------- */
+.access {
+  background: var(--color-beige);
+  padding: var(--space-section) var(--page-margin);
+}
+
+.access__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.access__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-lg);
+}
+
+/* 店舗名・住所・営業時間などの表（白いカード） */
+.info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+}
+
+.info-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.info-list__row {     /* 1行ぶん：左に項目名（dt）、右に内容（dd）。幅は1：2 */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.info-list__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.info-list dt {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--color-text-sub);
+}
+
+.info-list dd {
+  grid-column: span 2 / span 2;
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.map {                /* Googleマップの枠 */
+  min-height: 256px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-line-soft);
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 256px;
+}
+
+.access__cta {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-xs);
+}
+
+/* 店舗情報の表と、下のInstagramボタン：数字と英語を neue-haas-grotesk-display に */
+.info-card,
+.access__cta {
+  font-family: var(--font-en);
+}
+
+/* 文の一部だけ、数字と英語を neue-haas-grotesk-display にしたいときに使う（例：3Dアートラテの「3D」） */
+.font-en {
+  font-family: var(--font-en);
+}
+
+/* スマホのときだけ改行する印（<br class="br-sp">）。タブレット以上では改行しない */
+@media (min-width: 768px) {
+  .br-sp {
+    display: none;
+  }
+}
+
+/* 途中で改行させたくない言葉（例：徒歩4分）に使う */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  padding: var(--space-lg) var(--page-margin);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-line-soft);
+  text-align: center;
+}
+
+.site-footer small {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--color-text-sub);
+}
+
+/* =========================================================
+   スマホだけ（幅767px以下）：ボタンを親指で押しやすい大きさに
+   ========================================================= */
+@media (max-width: 767px) {
+  /* Instagramを見る：横幅を広げ、高さと文字も少し大きく */
+  .btn-insta {
+    width: 100%;
+    max-width: 320px;
+    height: 64px;
+    font-size: 17px;
+  }
+
+  /* ラテアートの左右の矢印：44px → 52px */
+  .slider-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  /* 右上の ≡（メニュー）ボタン：44px → 48px */
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* スライダーの下の点々：見た目は少しだけ大きく、指で押せる範囲は広く */
+  .slider-dots {
+    gap: 14px;
+    margin-top: var(--space-lg);
+  }
+  .slider-dot {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+  .slider-dot::after {      /* 目に見えない「押せる範囲」を点のまわりに広げる */
+    content: "";
+    position: absolute;
+    inset: -12px -7px;
+  }
+}
+
+/* =========================================================
+   タブレット（幅768px以上）
+   ========================================================= */
+@media (min-width: 768px) {
+  /* 店内写真の上の文字：タブレット以上は大きめに */
+  .interior__card {
+    gap: var(--space-sm);
+    padding: var(--space-xl) var(--space-lg) var(--space-lg);
+  }
+  .interior__card-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  /* 文字の大きさの順番（h1＞h2＞h3＞p）をタブレットでもそろえる */
+  .hero__title {        /* h1 */
+    font-size: 40px;
+    line-height: 50px;
+  }
+  .section-title {      /* h2 */
+    font-size: 34px;
+    line-height: 42px;
+  }
+  .hero__lead-title {   /* p */
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .interior__card-text {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  /* メニューのカードは2列に並べる（パソコンも同じ） */
+  .menu__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* ラテアートの四角：高さはスマホ時の最大と同じ（約597px）のまま、横を広げる */
+  .hero__slider {
+    max-width: 560px;
+  }
+
+  /* 左上の番号：タブレット以上は少し大きめに */
+  .slide-caption {
+    top: 20px;
+    left: 20px;
+  }
+  .slide-caption__num {
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  /* 写真の下の説明文：タブレット以上は少し大きめに */
+  .slider-lead {
+    padding: 16px 20px;
+    font-size: 17px;
+    line-height: 27px;
+  }
+
+  .slider {
+    aspect-ratio: auto;
+    height: calc(448px * 4 / 3);
+  }
+}
+
+/* =========================================================
+   パソコン（幅1024px以上）
+   ========================================================= */
+@media (min-width: 1024px) {
+  /* h2：パソコンではh1（44px）より少し小さい38px */
+  .section-title {
+    font-size: 38px;
+    line-height: 46px;
+  }
+
+  /* ----- 左右の余白：背景の飾りと固定メニュー ----- */
+  .bg-orbs {
+    display: block;
+  }
+
+  .side-nav {
+    display: block;
+  }
+
+  /* パソコンでは左のメニューを使うので、≡ボタンは隠す */
+  .icon-btn,
+  .drawer.is-open {
+    display: none;
+  }
+
+  /* ----- 本文は中央の600px幅の1列に ----- */
+  .site-header__inner,
+  .main,
+  .site-footer {
+    width: 100%;
+    max-width: var(--pc-column);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* キャッチコピーは、パソコンでは見出しの下に出す */
+  .hero__lead--pc {
+    display: flex;
+    margin-top: var(--space-sm);
+  }
+
+  .hero__lead--sp {
+    display: none;
+  }
+
+  /* 見出しのかたまりとスライダーの間を広げる */
+  .hero {
+    gap: var(--space-section);
+  }
+
+  /* 見出しは1行に収める（600px幅に入る44px） */
+  .hero__title {
+    font-size: 44px;
+    line-height: 54px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* 店内・メニュー・店舗情報の色の帯は、列の幅に合わせて角を丸く */
+  .interior,
+  .menu,
+  .access {
+    border-radius: var(--radius-lg);
+  }
+
+  /* フッターの背景は透明に */
+  .site-footer {
+    background: transparent;
+  }
+}
+
+/* =========================================================
+   「動きを減らす」設定の人には、動きを控えめに
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .latte-slide {
+    transition: opacity 150ms ease;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .bg-orb,
+  .interior__photo img {
+    animation: none !important;
+  }
+}
