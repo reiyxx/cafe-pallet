@@ -5,15 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!--
-    【このファイルについて】
-    ・ページの「文章」と「並び順」を書くファイルです。見た目（色・大きさ）は css/style.css、
-      動き（スライダー・メニューの開け閉め）は js/main.js に書いています。
-    ・文章を直すときは、< > で囲まれた部分（タグ）は消さずに、その間の文字だけを書きかえてください。
-    ・よく使う印
-        <br>               … ここで改行
-        <br class="br-sp"> … スマホのときだけ、ここで改行
-        <span class="nowrap">〇〇</span>  … 〇〇の途中では改行しない
-        <span class="font-en">〇〇</span> … 〇〇の英数字を neue-haas-grotesk-display の字体にする
+    ページの文章と並び順のファイルです（見た目は css/style.css、動きは js/main.js）。
+    文章を直すときは、タグ（< >）は残して、間の文字だけを書きかえます。
+    改行の印： <br> … ここで改行 ／ <br class="br-sp"> … スマホだけ改行 ／ <span class="nowrap">〇〇</span> … 〇〇の途中で改行しない
   -->
 
   <!-- タブの名前と、検索結果やSNSでシェアされたときに出る説明文 -->
@@ -25,8 +19,7 @@
   <meta property="og:site_name" content="pallet">
   <meta property="og:url" content="https://cafe-pallet.vercel.app/">
   <meta property="og:locale" content="ja_JP">
-  <!-- ▼ LINEやSNSでシェアしたときに出る画像（1200×630）。
-       ※ SNSは「https://〜」から始まる住所でないと画像を読めないので、公開URLをそのまま書いています -->
+  <!-- シェアしたときの画像（1200×630。SNSは https:// から始まる住所でないと読めない） -->
   <meta property="og:image" content="https://cafe-pallet.vercel.app/images/ogp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,8 +28,8 @@
   <!-- ブラウザのタブと、スマホのホーム画面に出る小さいアイコン -->
   <link rel="icon" href="images/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <!-- 字体（Cormorant・Cinzel）とアイコンを Google Fonts から読み込む -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Cinzel:wght@400&amp;display=swap" rel="stylesheet">
+  <!-- 字体（Zen Old Mincho：ページ全体）とアイコンを Google Fonts から読み込む -->
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
@@ -95,18 +88,16 @@
         <div class="hero">
           <div class="hero__copy">
             <p class="eyebrow">3D LATTE ART CAFE PALLET</p>
-            <h1 class="hero__title">ねぇ見て、このかわいさ</h1>
+            <!-- 2行になるときは「、」の後で改行 -->
+            <h1 class="hero__title"><span class="nowrap">ねぇ見て、</span><span class="nowrap">このかわいさ</span></h1>
 
-            <!-- キャッチコピー（スマホ・タブレット・パソコン全部で、見出しのすぐ下に表示） -->
             <div class="hero__lead">
               <p class="hero__lead-title">ときめきはラテの上に</p>
             </div>
           </div>
 
           <div class="hero__slider">
-            <!-- スライダー（7枚）
-                 写真を変えるときは src="images/〇〇.webp" を、名前を変えるときは「Bear」などを書きかえます。
-                 data-active="true" がついている1枚が、最初に表示されます -->
+            <!-- スライダー（7枚）。data-active="true" の1枚が最初に表示される -->
 
             <div id="latte-slider" class="slider" role="region" aria-roledescription="carousel" aria-label="3Dラテアートコレクション">
 
@@ -114,6 +105,7 @@
                 <img src="images/latte-05.webp" alt="3Dくまさんラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#01 <span class="slide-caption__name">Bear</span></span>
+                  <span class="slide-caption__desc">カップのふちから、こんにちは。<br>ころんと丸い、ミルクのくまさん。</span>
                 </figcaption>
               </figure>
 
@@ -121,6 +113,7 @@
                 <img src="images/latte-11.webp" alt="3Dうさぎラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#02 <span class="slide-caption__name">Rabbit</span></span>
+                  <span class="slide-caption__desc">ぴんと立った、ピンクのお耳。<br>ハートに囲まれたうさぎさん。</span>
                 </figcaption>
               </figure>
 
@@ -128,6 +121,7 @@
                 <img src="images/latte-06.webp" alt="3Dねこラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#03 <span class="slide-caption__name">Cat</span></span>
+                  <span class="slide-caption__desc">ひょっこり顔を出す、子ねこ。<br>ちいさな肉球もいっしょに。</span>
                 </figcaption>
               </figure>
 
@@ -135,6 +129,7 @@
                 <img src="images/latte-01.webp" alt="3Dハートラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#04 <span class="slide-caption__name">Heart</span></span>
+                  <span class="slide-caption__desc">ふわふわのハートを、たっぷりと。<br>大切な人とシェアしたい一杯。</span>
                 </figcaption>
               </figure>
 
@@ -142,6 +137,7 @@
                 <img src="images/latte-08.webp" alt="3Dバースデーラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#05 <span class="slide-caption__name">Birth Day</span></span>
+                  <span class="slide-caption__desc">いちごとろうそくで、お祝いを。<br>特別な日のためのケーキラテ。</span>
                 </figcaption>
               </figure>
 
@@ -149,6 +145,7 @@
                 <img src="images/latte-09.webp" alt="3Dクリスマスラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#06 <span class="slide-caption__name">Christmas</span></span>
+                  <span class="slide-caption__desc">星をのせた、ミルクのツリー。<br>ほっとあたたまる冬の一杯。</span>
                 </figcaption>
               </figure>
 
@@ -156,10 +153,11 @@
                 <img src="images/latte-10.webp" alt="3D白くまラテアート">
                 <figcaption class="slide-caption">
                   <span class="slide-caption__num">#07 <span class="slide-caption__name">Polar Bear</span></span>
+                  <span class="slide-caption__desc">まっしろな泡で、すやすや。<br>ねむたげな白くまさん。</span>
                 </figcaption>
               </figure>
 
-              <!-- 写真の下の方の説明文（写真が変わっても、ずっと表示） -->
+              <!-- 写真の下の帯（写真が変わっても同じ） -->
               <p class="slider-lead">ここでしか出会えない　特別な一杯を<br>バリスタが一杯ずつ丁寧に仕上げます。</p>
 
               <!-- 左右の矢印 -->
@@ -171,7 +169,7 @@
               </button>
             </div>
 
-            <!-- 下の点々（写真と同じ数だけ並べる。写真を増やしたら点も増やす） -->
+            <!-- 下の点々（写真と同じ数だけ並べる） -->
             <div class="slider-dots" role="tablist" aria-label="ラテアートの選択">
               <button class="slider-dot is-active" type="button" role="tab" aria-label="1枚目 くまさん" aria-current="true"></button>
               <button class="slider-dot" type="button" role="tab" aria-label="2枚目 うさぎ" aria-current="false"></button>
@@ -198,7 +196,7 @@
 
       <!-- ② 店内のご案内 -->
       <section id="interior" class="interior">
-        <div class="container interior__inner">
+        <div class="interior__inner">
           <div class="section-head">
             <h2 class="section-title">Interior</h2>
           </div>
@@ -208,16 +206,15 @@
               <img src="images/hero.webp" alt="やわらかな自然光が差し込むpalletの韓国風カフェ店内">
             </figure>
             <div class="interior__card">
-              <h3 class="interior__card-title">どこを切り取っても　絵になる時間</h3>
-              <p class="interior__card-text">アイボリーの漆喰壁とあたたかな木目のテーブル、<br>桜が彩るおしゃれな店内。<span class="nowrap">お友達とのカフェタイムにぴったりです。</span></p>
+              <!-- 見出しは1行、説明文はスマホで3行（入りきらないときは文の切れ目で折り返す） -->
+              <h3 class="interior__card-title"><span class="nowrap">どこを切り取っても</span>　<span class="nowrap">絵になる時間</span></h3>
+              <p class="interior__card-text"><span class="nowrap">アイボリーの漆喰壁と</span><span class="nowrap">あたたかな木目のテーブル</span><br><span class="nowrap">桜が彩るおしゃれな店内。</span><br class="br-sp"><span class="nowrap">お友達とのカフェタイムにぴったりです。</span></p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ③ メニュー（ドリンク4品＋スイーツ4品）
-           1品は <li> 〜 </li> のかたまりです。品物を増やすときは、このかたまりをまるごとコピーして、
-           写真（src）・写真の説明（alt）・名前・説明文・値段を書きかえます -->
+      <!-- ③ メニュー（ドリンク4品＋スイーツ4品）。1品は <li>〜</li>。増やすときはまるごとコピーして書きかえる -->
 
       <section id="menu" class="menu">
         <div class="section-head">
@@ -235,8 +232,8 @@
                 </div>
                 <div class="menu-card__body">
                   <div class="menu-card__text">
-                    <h4 class="menu-card__name"><span class="font-en">3D</span>アートラテ</h4>
-                    <p class="menu-card__desc">カップからひょっこり顔を出す、<br class="br-sp">立体のくまやねこ。</p>
+                    <h4 class="menu-card__name">3Dアートラテ</h4>
+                    <p class="menu-card__desc"><span class="nowrap">カップからひょっこり顔を出す、</span><br class="br-sp"><span class="nowrap">立体のくまやねこ。</span></p>
                   </div>
                   <p class="menu-card__price">¥880</p>
                 </div>
@@ -250,7 +247,7 @@
                 <div class="menu-card__body">
                   <div class="menu-card__text">
                     <h4 class="menu-card__name">カフェラテ</h4>
-                    <p class="menu-card__desc">エスプレッソとなめらかなミルク　<br class="br-sp">お好きな絵柄を選べます。</p>
+                    <p class="menu-card__desc"><span class="nowrap">エスプレッソとなめらかなミルク</span>　<br class="br-sp"><span class="nowrap">お好きな絵柄を選べます。</span></p>
                   </div>
                   <p class="menu-card__price">¥650</p>
                 </div>
@@ -313,7 +310,7 @@
                 <div class="menu-card__body">
                   <div class="menu-card__text">
                     <h4 class="menu-card__name">チョコケーキ</h4>
-                    <p class="menu-card__desc">チョコムースとスポンジを重ねた　<br class="br-sp">しっとり濃厚な味わい</p>
+                    <p class="menu-card__desc"><span class="nowrap">チョコムースとスポンジを重ねた</span>　<br class="br-sp"><span class="nowrap">しっとり濃厚な味わい</span></p>
                   </div>
                   <p class="menu-card__price">¥620</p>
                 </div>
@@ -327,7 +324,7 @@
                 <div class="menu-card__body">
                   <div class="menu-card__text">
                     <h4 class="menu-card__name">ふわふわパンケーキ</h4>
-                    <p class="menu-card__desc">厚さ<span class="font-cinzel">3cm</span>の<span class="font-cinzel">2</span>段重ね　ホイップと<br>季節のフルーツを添えて</p>
+                    <p class="menu-card__desc"><span class="nowrap">厚さ3cmの2段重ね</span><br><span class="nowrap">ホイップと季節のフルーツを添えて</span></p>
                   </div>
                   <p class="menu-card__price">¥1,200</p>
                 </div>
@@ -353,12 +350,10 @@
         <p class="menu__note">価格は全て税込価格です</p>
       </section>
 
-      <!-- ④ 店舗情報＆地図
-           ※ 授業で作った架空のお店なので、住所・営業時間・定休日・アクセス・地図は架空のものです。
-           1行は <div class="info-list__row"> 〜 </div> のかたまりで、<dt> が項目名、<dd> が内容です -->
+      <!-- ④ 店舗情報＆地図（架空のお店なので、住所などは架空）。1行は <div class="info-list__row">、<dt> が項目名、<dd> が内容 -->
 
       <section id="access" class="access">
-        <div class="container access__inner">
+        <div class="access__inner">
           <div class="section-head">
             <h2 class="section-title">Access</h2>
           </div>
@@ -390,7 +385,7 @@
             </div>
 
             <div class="map">
-              <!-- 地図の場所：q= の後ろ（今は仮で「東京都渋谷区神南」）。本物の住所が決まったら書き換える -->
+              <!-- 地図の場所は q= の後ろ（今は仮で「東京都渋谷区神南」） -->
               <iframe title="pallet 店舗周辺地図" src="https://www.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%97&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
           </div>
